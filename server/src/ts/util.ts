@@ -1,3 +1,5 @@
+import { randomInt } from "crypto";
+
 /**
  * Check if the given value is an iterable one.
  */
@@ -102,7 +104,7 @@ export function findIs<T, U extends T>(
  */
 export function shuffle<T>(items: T[]): void {
   for (let index = items.length - 1; index > 0; index -= 1) {
-    const random = Math.floor(Math.random() * (index + 1));
+    const random = randomInt(0, index + 1);
     [items[index], items[random]] = [items[random] as T, items[index] as T];
   }
 }
